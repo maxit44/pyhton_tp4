@@ -66,7 +66,11 @@ def multiplier(a: float, b: float) -> float:
     return a * b
 
 
-def diviser(a: float, b: float) -> float:
+def division(a, b):
+    """Calcule le quotient de deux nombres."""
+    if b == 0:
+        raise ZeroDivisionError("Division par zéro impossible")
+    return a / b
     """
     Calcule le quotient de deux nombres.
 

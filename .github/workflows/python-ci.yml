@@ -1,17 +1,20 @@
-name: Python Application CI
+name: Pipeline Integration Continue TP4
 
 on:
   push:
-    branches: [ main ]
+    branches-ignore:
+      - 'main' # La CI s'exécute sur nos branches de travail
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
-  pipeline-tests:
-    runs-on: ubuntu-latest
+  # JOB 1 : Vérifications de base (Tests et Linting)
+  verification:
+    runs-on: ubuntu-24.04 # Exigence du TP4
 
     steps:
-    - name: Recuperer le code du depot
+    - name: Recuperer le code
       uses: actions/checkout@v3
 
     - name: Configurer Python
@@ -19,8 +22,25 @@ jobs:
       with:
         python-version: '3.12'
 
-    - name: Installer les dependances de test
-      run: pip install pytest pytest-cov
+    - name: Installer les outils de test et linting
+      run: pip install pytest pytest-cov flake8
 
-    - name: Lancer les tests unitaires
+    - name: Etape Linting (Verif de la proprete du code)
+      run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
+    - name: Etape Tests Unitaires
       run: python3 -m pytest --cov=calculs --cov-report=term-missing
+
+  # JOB 2 : Le Build final (S'exécute SI le job verification est OK)
+  build:
+    needs: verification # Exigence du TP4 : uniquement si les autres sont en succès
+    runs-on: ubuntu-24.04
+
+    steps:
+    - name: Recuperer le code
+      uses: actions/checkout@v3
+
+    - name: Simulation du Build / Compilation de l'application
+      run: |
+        echo "Building and packaging Python artifacts..."
+        python3 -m compileall .

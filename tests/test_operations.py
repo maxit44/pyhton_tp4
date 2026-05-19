@@ -1,5 +1,11 @@
 import unittest
-from calculs.core import additionner, soustraire, multiplier
+from calculs.core import additionner, soustraire, multiplier, division
+
+# ... à la fin de ta classe de test :
+def test_division(self):
+    self.assertEqual(division(10, 2), 5)
+    with self.assertRaises(ZeroDivisionError):
+       division(10, 0)
 
 class TestOperations(unittest.TestCase):
     

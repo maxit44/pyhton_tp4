@@ -2,7 +2,10 @@
 """Point d'entrée de l'application."""
 
 # On importe les fonctions depuis le dossier calculs/core.py fourni par ton TP
-from calculs.core import additionner, soustraire, multiplier
+from calculs.core import additionner, soustraire, multiplier, division
+
+# ... dans ton main() rajoute par exemple :
+print(f"10 / 2 = {division(10, 2)}")
 
 def main():
     print("=== Application de Calculs ===")
