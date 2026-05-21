@@ -1,0 +1,44 @@
+name: Deployment Continu TP6
+
+# Déclenchement uniquement sur la branche main (après fusion d'une Pull Request)
+on:
+  push:
+    branches:
+      - main
+
+# Permissions minimales obligatoires exigées par le TP
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-push-docker:
+    runs-on: ubuntu-24.04
+
+    steps:
+    - name: Recuperer le code du depot
+      uses: actions/checkout@v3
+
+    - name: Connexion au GitHub Packages (GHCR)
+      uses: docker/login-action@v2
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Extraire les métadonnées (Génération des tags latest et sha)
+      id: meta
+      uses: docker/metadata-action@v4
+      with:
+        images: ghcr.io/${{ github.repository }}
+        tags: |
+          type=raw,value=latest
+          type=sha,value=${{ github.sha }}
+
+    - name: Construire et pousser l'image Docker
+      uses: docker/build-push-action@v4
+      with:
+        context: .
+        push: true
+        tags: ${{ id.meta.outputs.tags }}
+        labels: ${{ id.meta.outputs.labels }}
