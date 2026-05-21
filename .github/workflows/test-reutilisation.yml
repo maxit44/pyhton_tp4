@@ -1,0 +1,22 @@
+name: Test Reutilisation TP9
+
+on:
+  push:
+    branches-ignore:
+      - 'main'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  # On appelle le premier job qui consomme le workflow réutilisable
+  appel-premier-message:
+    uses: ./.github/workflows/modele-affichage.yml
+    with:
+      texte_a_afficher: "Bonjour depuis la pipeline de tests !"
+
+  # On peut même le réutiliser une deuxième fois avec une autre variable !
+  appel-second-message:
+    uses: ./.github/workflows/modele-affichage.yml
+    with:
+      texte_a_afficher: "Industrialisation de GitHub Actions reussie !"

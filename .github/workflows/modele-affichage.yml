@@ -1,0 +1,19 @@
+name: Workflow Modele Affichage
+
+# Ce déclencheur permet à d'autres fichiers de consommer ce workflow
+on:
+  workflow_call:
+    inputs:
+      texte_a_afficher:
+        description: 'Le message texte passe par le workflow parent'
+        required: true
+        type: string
+
+jobs:
+  execution-modele:
+    runs-on: ubuntu-24.04
+    steps:
+    - name: Afficher l'input recu
+      run: |
+        echo "=== Execution du Workflow Reutilisable ==="
+        echo "Le texte passe en parametre est : ${{ inputs.texte_a_afficher }}"
