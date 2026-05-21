@@ -1,0 +1,38 @@
+name: Job sur Runner Autoheberge TP8
+
+on:
+  push:
+    branches-ignore:
+      - 'main'
+  pull_request:
+    branches:
+      - main
+
+# Définition des variables d'environnement demandées par le TP
+env:
+  MON_ENVIRONNEMENT: "Developpement Local"
+  VERSION_TP: "TP8-Module6"
+  NOM_ETUDIANT: "Eni-Etudiant"
+
+jobs:
+  job-local:
+    # CRUCIAL : Dit à GitHub d'utiliser ton runner autohébergé
+    runs-on: self-hosted
+
+    steps:
+    - name: Recuperer le code du depot
+      uses: actions/checkout@v3
+
+    - name: Afficher les variables d'environnement personnalisees
+      run: |
+        echo "=== Affichage des variables du TP8 ==="
+        echo "Environnement actuel : ${{ env.MON_ENVIRONNEMENT }}"
+        echo "Version du module : ${{ env.VERSION_TP }}"
+        echo "Nom de l'apprenant : ${{ env.NOM_ETUDIANT }}"
+
+    - name: Afficher des informations systeme de la VM
+      run: |
+        echo "=== Infos de la machine hote ==="
+        echo "Nom d'hote : $(hostname)"
+        echo "Systeme d'exploitation :"
+        uname -a
