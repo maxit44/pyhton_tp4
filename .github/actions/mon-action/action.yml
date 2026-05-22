@@ -1,0 +1,21 @@
+name: 'Action de Salutation Personnalisee'
+description: 'Une action composite en Bash qui affiche un message et retourne un statut'
+inputs:
+  nom_utilisateur:
+    description: 'Le nom de la personne à saluer'
+    required: true
+    default: 'Développeur ENI'
+outputs:
+  statut_action:
+    description: "Le statut final retourné par l'action"
+    value: ${{ steps.execution-bash.outputs.resultat }}
+
+runs:
+  using: 'composite' # Indique qu'il s'agit d'une action composite (mélange de steps/scripts)
+  steps:
+    - id: execution-bash
+      run: |
+        echo "=== Execution de l'Action Composite Custom ==="
+        echo "Bonjour, ${{ inputs.nom_utilisateur }} !"
+        echo "resultat=Succes_TP10" >> $GITHUB_OUTPUT
+      shell: bash # Obligatoire pour les actions composites
