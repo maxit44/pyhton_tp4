@@ -24,3 +24,11 @@ jobs:
 
     - name: Lancer les tests unitaires
       run: python3 -m pytest --cov=calculs --cov-report=term-missing
+- name: Appeler notre action composite locale (TP10)
+      id: appel-action
+      uses: ./.github/actions/mon-action
+      with:
+        nom_utilisateur: "Etudiant Securite"
+
+    - name: Afficher l'output genere par notre action
+      run: echo "Le résultat retourné par mon action est : ${{ steps.appel-action.outputs.statut_action }}"
